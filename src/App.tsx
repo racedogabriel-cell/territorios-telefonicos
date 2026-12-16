@@ -48,7 +48,7 @@ export default function App() {
       {app.screen === 'gestion' && app.session ? (
         <GestionPage
           session={app.session}
-          savingId={app.savingId}
+          savingIds={app.savingIds}
           saveMessage={app.saveMessage}
           saveError={app.saveError}
           finishing={app.finishing}

@@ -23,8 +23,8 @@ const LABELS: Record<PhoneStatus, string> = {
   Atendió: 'Atendió',
   'No atendió': 'No atendió',
   'No corresponde': 'No corresponde ❌',
-  'No llamar': 'No llamar ⚠',
-  Revisita: 'Revisita 💙',
+  'No llamar': 'No volver a llamar ⚠',
+  Revisita: 'Saque una revisita! 💙',
 }
 
 const CLASSES: Record<PhoneStatus, string> = {

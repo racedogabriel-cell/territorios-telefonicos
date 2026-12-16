@@ -8,7 +8,7 @@ import { countManaged } from '../utils/progress'
 
 interface GestionPageProps {
   session: GestionSession
-  savingId: string | null
+  savingIds: ReadonlySet<string>
   saveMessage: string
   saveError: string
   finishing: boolean
@@ -18,7 +18,7 @@ interface GestionPageProps {
 
 export function GestionPage({
   session,
-  savingId,
+  savingIds,
   saveMessage,
   saveError,
   finishing,
@@ -27,7 +27,8 @@ export function GestionPage({
 }: GestionPageProps) {
   const [confirmando, setConfirmando] = useState(false)
   const managed = countManaged(session.phones)
-  const ocupado = savingId !== null || finishing
+  const hayGuardados = savingIds.size > 0
+  const ocupadoCierre = hayGuardados || finishing
 
   return (
     <main className="page-gestion">
@@ -49,8 +50,7 @@ export function GestionPage({
             <PhoneCard
               phone={phone}
               index={index + 1}
-              saving={savingId === phone.id}
-              disabled={ocupado}
+              saving={savingIds.has(phone.id)}
               onStatusChange={onStatusChange}
             />
           </li>
@@ -61,15 +61,19 @@ export function GestionPage({
         {confirmando ? (
           <div className="confirm-box">
             <p>¿Finalizar y liberar los números que sigan pendientes?</p>
-            <Button variant="primary" disabled={ocupado} onClick={onFinish}>
-              {finishing ? 'Finalizando…' : 'Sí, finalizar'}
+            <Button variant="primary" disabled={ocupadoCierre} onClick={onFinish}>
+              {finishing ? 'Finalizando…' : hayGuardados ? 'Guardando…' : 'Sí, finalizar'}
             </Button>
-            <Button variant="secondary" disabled={ocupado} onClick={() => setConfirmando(false)}>
+            <Button
+              variant="secondary"
+              disabled={finishing}
+              onClick={() => setConfirmando(false)}
+            >
               Volver
             </Button>
           </div>
         ) : (
-          <Button variant="secondary" disabled={ocupado} onClick={() => setConfirmando(true)}>
+          <Button variant="secondary" disabled={ocupadoCierre} onClick={() => setConfirmando(true)}>
             Finalizar gestión
           </Button>
         )}

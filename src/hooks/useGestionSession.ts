@@ -40,7 +40,7 @@ export function useGestionSession() {
   const [error, setError] = useState('')
   const [aviso, setAviso] = useState('')
   const [loading, setLoading] = useState(false)
-  const [savingId, setSavingId] = useState<string | null>(null)
+  const [savingIds, setSavingIds] = useState<ReadonlySet<string>>(() => new Set())
   const [saveMessage, setSaveMessage] = useState('')
   const [saveError, setSaveError] = useState('')
   const [finishing, setFinishing] = useState(false)
@@ -49,6 +49,9 @@ export function useGestionSession() {
   )
   const [pinConfigurado, setPinConfigurado] = useState<boolean | null>(null)
   const ocupado = useRef(false)
+  const pendientesRef = useRef(new Map<string, PhoneStatus>())
+  const sessionRef = useRef(session)
+  sessionRef.current = session
 
   const aplicarGestion = useCallback((gestion: GestionServidor) => {
     if (gestion.activa && gestion.solicitud) {
@@ -192,43 +195,73 @@ export function useGestionSession() {
     }
   }, [aplicarGestion, irAPin, screen, userName])
 
-  const cambiarEstado = useCallback(async (id: string, status: PhoneStatus) => {
-    if (ocupado.current || savingId || finishing) return
-    ocupado.current = true
-    const actual = session?.phones.find((phone) => phone.id === id)
-    if (!actual || actual.status === status) return
-    setSavingId(id)
-    setSaveError('')
-    setSaveMessage('Guardando…')
-    try {
-      const confirmado = await registrarEstado(id, status)
-      if (confirmado.estadoNuevo !== status) {
-        throw new ErrorApi('RESPUESTA_INVALIDA', 'El servidor no confirmó el estado.')
+  const marcarGuardando = useCallback((id: string, activo: boolean) => {
+    setSavingIds((previos) => {
+      const siguiente = new Set(previos)
+      if (activo) siguiente.add(id)
+      else siguiente.delete(id)
+      return siguiente
+    })
+  }, [])
+
+  const cambiarEstado = useCallback(
+    async (id: string, status: PhoneStatus) => {
+      if (finishing) return
+      const actual = sessionRef.current?.phones.find((phone) => phone.id === id)
+      if (!actual || actual.status === status) return
+
+      const estadoAnterior = actual.status
+      pendientesRef.current.set(id, status)
+
+      const aplicarEstado = (estado: PhoneStatus) => {
+        setSession((previa) => {
+          if (!previa) return previa
+          const siguiente = {
+            ...previa,
+            phones: previa.phones.map((phone) =>
+              phone.id === id ? { ...phone, status: estado } : phone,
+            ),
+          }
+          sessionRef.current = siguiente
+          return siguiente
+        })
       }
-      setSession((previa) => {
-        if (!previa) return previa
-        return {
-          ...previa,
-          phones: previa.phones.map((phone) =>
-            phone.id === id ? { ...phone, status } : phone,
-          ),
+
+      aplicarEstado(status)
+      marcarGuardando(id, true)
+      setSaveError('')
+      setSaveMessage('Guardando…')
+
+      try {
+        const confirmado = await registrarEstado(id, status)
+        if (pendientesRef.current.get(id) !== status) return
+        if (confirmado.estadoNuevo !== status) {
+          throw new ErrorApi('RESPUESTA_INVALIDA', 'El servidor no confirmó el estado.')
         }
-      })
-      setSaveMessage('Guardado')
-    } catch (errorEstado) {
-      setSaveMessage('')
-      setSaveError(mensajeDe(errorEstado) + ' Podés reintentar.')
-      if (errorEstado instanceof ErrorApi && (errorEstado.codigo === 'NO_AUTORIZADO' || errorEstado.codigo === 'FALTA_PIN')) {
-        irAPin(errorEstado.message, errorEstado.codigo === 'FALTA_PIN' ? false : null)
+        setSaveMessage('Guardado')
+      } catch (errorEstado) {
+        if (pendientesRef.current.get(id) !== status) return
+        aplicarEstado(estadoAnterior)
+        setSaveMessage('')
+        setSaveError(mensajeDe(errorEstado) + ' Podés reintentar.')
+        if (
+          errorEstado instanceof ErrorApi &&
+          (errorEstado.codigo === 'NO_AUTORIZADO' || errorEstado.codigo === 'FALTA_PIN')
+        ) {
+          irAPin(errorEstado.message, errorEstado.codigo === 'FALTA_PIN' ? false : null)
+        }
+      } finally {
+        if (pendientesRef.current.get(id) === status) {
+          pendientesRef.current.delete(id)
+          marcarGuardando(id, false)
+        }
       }
-    } finally {
-      ocupado.current = false
-      setSavingId(null)
-    }
-  }, [finishing, irAPin, savingId, session])
+    },
+    [finishing, irAPin, marcarGuardando],
+  )
 
   const finalizar = useCallback(async () => {
-    if (ocupado.current || finishing || savingId) return
+    if (ocupado.current || finishing || pendientesRef.current.size > 0) return
     ocupado.current = true
     setFinishing(true)
     setSaveError('')
@@ -240,14 +273,17 @@ export function useGestionSession() {
       setScreen('inicio')
     } catch (errorCierre) {
       setSaveError(mensajeDe(errorCierre) + ' Podés reintentar.')
-      if (errorCierre instanceof ErrorApi && (errorCierre.codigo === 'NO_AUTORIZADO' || errorCierre.codigo === 'FALTA_PIN')) {
+      if (
+        errorCierre instanceof ErrorApi &&
+        (errorCierre.codigo === 'NO_AUTORIZADO' || errorCierre.codigo === 'FALTA_PIN')
+      ) {
         irAPin(errorCierre.message, errorCierre.codigo === 'FALTA_PIN' ? false : null)
       }
     } finally {
       ocupado.current = false
       setFinishing(false)
     }
-  }, [finishing, irAPin, savingId])
+  }, [finishing, irAPin])
 
   return {
     screen,
@@ -256,7 +292,7 @@ export function useGestionSession() {
     error,
     aviso,
     loading,
-    savingId,
+    savingIds,
     saveMessage,
     saveError,
     finishing,

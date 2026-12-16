@@ -21,9 +21,6 @@ export function PinPage({ onSubmit, loading, error, pinConfigurado }: PinPagePro
   return (
     <main className="page-home">
       <header className="brand-block">
-        <div className="brand-mark" aria-hidden="true">
-          10
-        </div>
         <h1 className="brand-block__title">Territorios telefónicos</h1>
         <p className="brand-block__subtitle">Ingresá el PIN para usar este dispositivo.</p>
       </header>

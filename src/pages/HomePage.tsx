@@ -1,5 +1,6 @@
 import type { FormEvent } from 'react'
 import { Button } from '../components/Button'
+import { InstallPrompt } from '../components/InstallPrompt'
 
 interface HomePageProps {
   userName: string
@@ -26,10 +27,9 @@ export function HomePage({
 
   return (
     <main className="page-home">
+      <InstallPrompt />
+
       <header className="brand-block">
-        <div className="brand-mark" aria-hidden="true">
-          10
-        </div>
         <h1 className="brand-block__title">Territorios telefónicos</h1>
         <p className="brand-block__subtitle">
           Pedí un bloque de 10 números y registrá el resultado de cada llamada.
