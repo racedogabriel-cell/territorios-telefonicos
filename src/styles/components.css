@@ -1,0 +1,282 @@
+/* Banner DEMO */
+.demo-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-demo-bg);
+  border: 2px solid var(--color-demo-border);
+  border-radius: var(--radius-md);
+  color: var(--color-demo);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.demo-banner__tag {
+  flex-shrink: 0;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.35rem;
+  background: var(--color-demo);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0.85rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 120ms ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  width: 100%;
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--color-brand-strong);
+}
+
+.btn--primary:disabled {
+  background: #8aa3a7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--secondary {
+  width: 100%;
+  background: var(--color-surface);
+  color: var(--color-brand-strong);
+  border-color: var(--color-brand);
+}
+
+.btn--secondary:hover {
+  background: var(--color-brand-soft);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-ink-soft);
+  border-color: var(--color-border);
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.95rem;
+}
+
+/* Campo de texto */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.field__hint {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 0.95rem;
+}
+
+.field__input {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.field__input::placeholder {
+  color: #7a9099;
+}
+
+.field__input:focus {
+  border-color: var(--color-brand);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(10 92 99 / 18%);
+}
+
+/* Progreso */
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.progress__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.progress__track {
+  height: 0.85rem;
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-brand), #1a8a84);
+  transition: width 280ms ease;
+}
+
+/* Tarjeta de teléfono */
+.phone-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.phone-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.phone-card__index {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.phone-card__number {
+  margin: 0;
+  font-family: var(--font-phone);
+  font-size: clamp(1.55rem, 6.2vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--color-ink);
+  word-break: break-word;
+}
+
+.phone-card__status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.phone-card__status--sin-llamar {
+  background: var(--color-status-pendiente-bg);
+  color: var(--color-status-pendiente-ink);
+}
+
+.phone-card__status--atendio {
+  background: var(--color-status-contactado-bg);
+  color: var(--color-status-contactado-ink);
+}
+
+.phone-card__status--no-atendio {
+  background: var(--color-status-sin_respuesta-bg);
+  color: var(--color-status-sin_respuesta-ink);
+}
+
+.phone-card__status--no-corresponde {
+  background: #f8d6d2;
+  color: #8a2412;
+}
+
+.phone-card__status--no-llamar {
+  background: var(--color-demo-bg);
+  color: var(--color-demo);
+}
+
+.phone-card__status--revisita {
+  background: var(--color-status-finalizado-bg);
+  color: var(--color-status-finalizado-ink);
+}
+
+.phone-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.phone-card__actions .btn {
+  width: 100%;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  white-space: normal;
+  text-align: center;
+  min-height: 3rem;
+  padding: 0.55rem 0.45rem;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.phone-card__actions .btn.is-active {
+  background: var(--color-brand);
+  color: #fff;
+  border-color: var(--color-brand);
+}
+
+/* Usuario */
+.user-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.user-badge__label {
+  font-size: 0.9rem;
+  color: var(--color-ink-soft);
+  font-weight: 500;
+}
+
+.user-badge__name {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
