@@ -39,11 +39,8 @@ export function HomePage({
       <form className="home-form" onSubmit={handleSubmit} noValidate>
         <div className="field">
           <label className="field__label" htmlFor="user-name">
-            Nombre del usuario
+            Introduzca su nombre
           </label>
-          <p className="field__hint" id="user-name-hint">
-            Se muestra en la gestión y queda en este dispositivo.
-          </p>
           <input
             id="user-name"
             className="field__input"
@@ -54,7 +51,6 @@ export function HomePage({
             placeholder="Ej.: María López"
             value={userName}
             disabled={loading}
-            aria-describedby="user-name-hint"
             onChange={(event) => onUserNameChange(event.target.value)}
           />
         </div>

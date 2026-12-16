@@ -22,7 +22,7 @@ const LABELS: Record<PhoneStatus, string> = {
   'Sin llamar': 'Sin llamar',
   Atendió: 'Atendió',
   'No atendió': 'No atendió',
-  'No corresponde': 'No corresponde ❌',
+  'No corresponde': 'No corresponde ❌ (Fin de llamada)',
   'No llamar': 'No volver a llamar ⚠',
   Revisita: 'Saque una revisita! 💙',
 }
