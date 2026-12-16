@@ -25,7 +25,7 @@ export function PinPage({ onSubmit, loading, error, pinConfigurado }: PinPagePro
         <p className="brand-block__subtitle">Ingresá el PIN para usar este dispositivo.</p>
       </header>
 
-      <form className="home-form" onSubmit={handleSubmit} noValidate>
+      <form className="home-form" onSubmit={handleSubmit} autoComplete="off" noValidate>
         <div className="field">
           <label className="field__label" htmlFor="pin-acceso">
             PIN de acceso
@@ -36,10 +36,16 @@ export function PinPage({ onSubmit, loading, error, pinConfigurado }: PinPagePro
           <input
             id="pin-acceso"
             className="field__input"
-            name="pin"
+            name="access-code"
             type="password"
             inputMode="numeric"
-            autoComplete="current-password"
+            autoComplete="one-time-code"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            data-1p-ignore="true"
+            data-lpignore="true"
+            data-form-type="other"
             enterKeyHint="go"
             value={pin}
             disabled={bloqueado || loading}
